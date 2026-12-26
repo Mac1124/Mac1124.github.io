@@ -1,0 +1,49 @@
+name: サイトを更新
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 毎日 5:17（日本時間）ごろ
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - run: python build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: 内容を保存し、定期実行の自動停止を防ぐ
+        run: |
+          # 60日間動きがないと定期実行が止まるため、30日ごとに記録を残す
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then date -u +%F > data/last-run.txt; fi
+          git add data
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "シートの内容を保存"
+            git pull --rebase
+            git push
+          fi
