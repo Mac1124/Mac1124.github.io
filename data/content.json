@@ -68,6 +68,17 @@
  ],
  "News": [
   {
+   "日付": "2026.12.26",
+   "種別": "動画",
+   "Type": "Video",
+   "本文": "研究を短い動画で紹介するYouTubeチャンネルを開設",
+   "Text": "I launched a YouTube channel with short videos about my research.",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://www.youtube.com/@MasaruHitomi",
+   "注目": ""
+  },
+  {
    "日付": "2026.10.22",
    "種別": "論文投稿",
    "Type": "Preprint",
@@ -861,6 +872,10 @@
   {
    "名前": "Google Scholar",
    "URL": "https://scholar.google.com/citations?user=wOO2ew0AAAAJ"
+  },
+  {
+   "名前": "YouTube",
+   "URL": "https://www.youtube.com/@MasaruHitomi"
   },
   {
    "名前": "X",
