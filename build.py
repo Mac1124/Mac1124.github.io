@@ -1,0 +1,233 @@
+"""Googleスプレッドシートを読み、サイトを _site/ に書き出す。"""
+import datetime, html, io, json, os, re, shutil, sys, urllib.request
+from pathlib import Path
+import openpyxl
+
+ROOT = Path(__file__).resolve().parent
+SAVED = ROOT / "data" / "content.json"
+OUT = ROOT / "_site"
+TABS = {
+    "Settings": ["項目", "日本語", "English"],
+    "News": ["日付", "種別", "Type", "本文", "Text", "補足", "Note", "リンク", "注目"],
+    "Publications": ["年", "著者", "題名", "掲載誌", "リンク", "arXiv", "トップ表示"],
+    "Talks": ["区分", "時期", "発表者", "題名", "会議"],
+    "Career": ["区分", "期間", "日本語", "English", "トップ表示"],
+    "Notes": ["分類", "題名", "Title", "説明", "Description", "リンク"],
+    "Links": ["名前", "URL"],
+}
+
+
+def warn(msg):
+    print(f"::warning::{msg}")
+
+
+def text(v):
+    if v is None:
+        return ""
+    if isinstance(v, (datetime.datetime, datetime.date)):
+        return v.strftime("%Y.%m.%d")
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    return str(v).strip()
+
+
+def read_book(raw):
+    book = openpyxl.load_workbook(io.BytesIO(raw), data_only=True)
+    data = {}
+    for tab, cols in TABS.items():
+        if tab not in book.sheetnames:
+            raise ValueError(f"シート「{tab}」がありません")
+        rows = list(book[tab].iter_rows(values_only=True))
+        head = [text(c) for c in rows[0]] if rows else []
+        missing = [c for c in cols if c not in head]
+        if missing:
+            raise ValueError(f"シート「{tab}」の1行目に {missing} がありません")
+        at = {c: head.index(c) for c in cols}
+        out = [{c: text(r[at[c]]) for c in cols} for r in rows[1:]]
+        data[tab] = [r for r in out if any(r.values())]
+    for tab in ("Settings", "Publications"):
+        if not data[tab]:
+            raise ValueError(f"シート「{tab}」が空です")
+    for n in data["News"]:
+        m = re.match(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})", n["日付"])
+        if m:
+            n["日付"] = "%s.%02d.%02d" % (m[1], int(m[2]), int(m[3]))
+        else:
+            warn(f"Newsの日付を読めません: {n['日付']!r}")
+    return data
+
+
+def load():
+    url = (ROOT / "sheet-url.txt").read_text(encoding="utf-8")
+    m = re.search(r"/spreadsheets/d/([\w-]{20,})", url)
+    if m:
+        try:
+            src = f"https://docs.google.com/spreadsheets/d/{m[1]}/export?format=xlsx"
+            with urllib.request.urlopen(src, timeout=60) as r:
+                data = read_book(r.read())
+            SAVED.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+            print("スプレッドシートを読み込みました")
+            return data
+        except Exception as e:
+            warn(f"スプレッドシートを読めなかったため、前回の内容で作成します: {e}")
+    else:
+        warn("sheet-url.txt にスプレッドシートのURLがありません。保存済みの内容で作成します")
+    return json.loads(SAVED.read_text(encoding="utf-8"))
+
+
+e = html.escape
+
+
+def safe(u):
+    if re.match(r"https?://", u) or re.match(r"files/[\w./ -]+$", u) and ".." not in u:
+        return u
+    if u:
+        warn(f"使えないリンクを省きました: {u}")
+    return ""
+
+
+def link(u, inner, cls="", base=""):
+    u = safe(u)
+    c = f' class="{cls}"' if cls else ""
+    if not u:
+        return f"<div{c}>{inner}</div>"
+    return f'<a{c} href="{e(u if u.startswith("http") else base + u)}">{inner}</a>'
+
+
+UI = {
+    "ja": dict(all_news="すべてのニュース", all_pubs="すべての業績", more="経歴の詳細", stop="動きを止める", go="動きを再開",
+               caps=["ねじれ二層グラフェンの準結晶", "イジング模型の相転移", "量子アニーリング"], other="EN", menu="メイン", ext="外部リンク",
+               empty="準備中です。", photo="ピサの斜塔の前に立つ人見 将", papers="論文・プレプリント"),
+    "en": dict(all_news="All news", all_pubs="All publications", more="Full profile", stop="Pause motion", go="Resume motion",
+               caps=["Quasicrystal in twisted bilayer graphene", "Phase transition of the Ising model", "Quantum annealing"], other="JA", menu="Main", ext="External links",
+               empty="In preparation.", photo="Masaru Hitomi in front of the Leaning Tower of Pisa", papers="Papers and preprints"),
+}
+PAGES = ["index", "publications", "news", "profile", "note"]
+
+
+def build(data, lang):
+    ui, ja = UI[lang], lang == "ja"
+    base = "" if ja else "../"
+    conf = {r["項目"]: r["日本語" if ja else "English"] or r["日本語"] for r in data["Settings"]}
+    s = lambda k: e(conf.get(k, ""))
+    pick = lambda r, a, b: e((r[a] if ja else r[b]) or r[a] or r[b])
+    news = sorted(data["News"], key=lambda n: n["日付"], reverse=True)
+
+    def news_row(n):
+        note = pick(n, "補足", "Note")
+        return link(n["リンク"], f'<span class="meta">{e(n["日付"])}<span>{pick(n, "種別", "Type")}</span></span><span>{pick(n, "本文", "Text")}</span>'
+                    + (f'<span class="meta">{note}</span>' if note else ""), "news-row", base)
+
+    def pub_row(p):
+        links = "".join(f'<a href="{e(safe(p[k]))}">{label}</a>' for k, label in (("リンク", "Journal"), ("arXiv", "arXiv")) if safe(p[k]))
+        return (f'<li class="pub"><span class="year">{e(p["年"])}</span><div><p class="title">{e(p["題名"])}</p>'
+                f'<p class="meta">{e(p["著者"])}. {e(p["掲載誌"])}</p><p class="links">{links}</p></div></li>')
+
+    def career(rows):
+        return '<dl class="career">' + "".join(
+            f'<div><dt>{e(r["期間"])}</dt><dd>{pick(r, "日本語", "English")}</dd></div>' for r in rows) + "</dl>"
+
+    def groups(rows):
+        seen = {}
+        for r in rows:
+            seen.setdefault(r["区分"], []).append(r)
+        return seen.items()
+
+    nav = [("index.html#research", "Research"), ("publications.html", "Publications"), ("news.html", "News"),
+           ("profile.html", "Profile"), ("note.html", "Note")]
+
+    def page(name, title, main, hero=""):
+        other = ("en/" if ja else "../") + ("" if name == "index" else name + ".html")
+        items = "".join(f'<a href="{h}"{" aria-current=page" if h == name + ".html" else ""}>{t}</a>' for h, t in nav)
+        header = (f'<header class="wrap top"><a class="brand" href="{"./" if name != "index" else "#main"}">Masaru Hitomi</a>'
+                  f'<nav aria-label="{ui["menu"]}">{items}<a class="dim" href="{other or "./"}" hreflang="{"en" if ja else "ja"}">{ui["other"]}</a></nav></header>')
+        ext = "".join(f'<a href="{e(safe(r["URL"]))}">{e(r["名前"])}</a>' for r in data["Links"] if safe(r["URL"]))
+        path = ("" if ja else "en/") + ("" if name == "index" else name + ".html")
+        site = "https://mac1124.github.io/"
+        jp, en = site + path.removeprefix("en/"), site + "en/" + path.removeprefix("en/")
+        doc = f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{s("紹介文")}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{s("紹介文")}">
+<meta property="og:image" content="{site}assets/hero.jpg">
+<meta name="theme-color" content="#0E1014">
+<link rel="canonical" href="{site}{path}">
+<link rel="alternate" hreflang="ja" href="{jp}">
+<link rel="alternate" hreflang="en" href="{en}">
+<link rel="icon" href="{base}assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="{base}assets/style.css">
+{f'<script type="module" src="{base}assets/hero.js"></script>' if hero else ""}
+</head>
+<body>
+{hero.replace("@HEADER@", header) if hero else header}
+<main id="main">
+{main}
+</main>
+<footer><div class="wrap foot"><div><p class="lead">{s("連絡の呼びかけ")}</p><p class="mail">{s("メール")}</p></div><nav aria-label="{ui["ext"]}">{ext}</nav></div></footer>
+</body>
+</html>
+'''
+        d = OUT if ja else OUT / "en"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{name}.html").write_text(doc, encoding="utf-8")
+
+    cfg = e(json.dumps(dict(caps=ui["caps"], stop=ui["stop"], go=ui["go"]), ensure_ascii=False))
+    hero = f'''<div class="hero" data-hero="{cfg}">
+<img class="fill" src="{base}assets/hero.jpg" alt="">
+<canvas class="fill" aria-hidden="true"></canvas>
+<div class="fill scrim" aria-hidden="true"></div>
+@HEADER@
+<div class="wrap hero-body"><h1>Masaru<br>Hitomi</h1>
+<div class="who"><p class="name">{s("氏名")}</p><p>{s("所属")}</p><p>{s("分野")}</p></div>
+<div class="control" hidden><span></span><button type="button"></button></div></div>
+</div>'''
+    marked = [n for n in news if n["注目"]][:1]
+    rest = [n for n in news if n not in marked][:4]
+    feature = "".join(link(n["リンク"], f'<span>{e(n["日付"])}<span>{pick(n, "種別", "Type")}</span></span><strong>{pick(n, "本文", "Text")}</strong>'
+                           f'<span>{pick(n, "補足", "Note")}</span>', "feature", base) for n in marked)
+    research = "".join(f'<article><div class="fig"><img src="{base}assets/{img}.svg" alt=""></div><h3>{s(f"研究{i}の題")}</h3><p>{s(f"研究{i}の説明")}</p></article>'
+                       for i, img in ((1, "landau"), (2, "transition"), (3, "qubits")))
+    page("index", f'{conf.get("氏名", "")} | Masaru Hitomi' if ja else "Masaru Hitomi", f'''<section class="wrap profile"><img src="{base}assets/portrait.jpg" width="680" height="908" alt="{ui["photo"]}">
+<div><h2>Profile</h2><p class="intro">{s("紹介文")}</p>{career([r for r in data["Career"] if r["トップ表示"]])}<a class="more" href="profile.html">{ui["more"]}</a></div></section>
+<section class="wrap" id="research"><h2>Research</h2><div class="cards">{research}</div></section>
+<section class="wrap split"><div><h2>News</h2>{feature}</div><div>{"".join(map(news_row, rest))}<a class="more" href="news.html">{ui["all_news"]}</a></div></section>
+<section class="wrap"><h2>Selected publications</h2><ul class="pubs">{"".join(pub_row(p) for p in data["Publications"] if p["トップ表示"])}</ul><a class="more" href="publications.html">{ui["all_pubs"]}</a></section>''', hero)
+
+    talks = "".join(f'<section class="wrap sub"><h2>{e(g)}</h2><ul class="talks">' + "".join(
+        f'<li><span class="year">{e(t["時期"])}</span><div><p class="title">{e(t["題名"])}</p><p class="meta">{e(t["発表者"])}. {e(t["会議"])}</p></div></li>' for t in rows)
+        + "</ul></section>" for g, rows in groups(data["Talks"]))
+    page("publications", "Publications | Masaru Hitomi", f'<div class="wrap page"><h1>Publications</h1></div><section class="wrap sub first"><h2>{ui["papers"]}</h2><ul class="pubs">{"".join(map(pub_row, data["Publications"]))}</ul></section>{talks}')
+    page("news", "News | Masaru Hitomi", f'<div class="wrap page"><h1>News</h1></div><section class="wrap sub first narrow">{"".join(map(news_row, news))}</section>')
+    page("profile", "Profile | Masaru Hitomi", f'<div class="wrap page"><h1>Profile</h1></div>' + "".join(
+        f'<section class="wrap sub{" first" if i == 0 else ""}"><h2>{e(g)}</h2>{career(rows)}</section>' for i, (g, rows) in enumerate(groups(data["Career"]))))
+    notes = {}
+    for n in data["Notes"]:
+        notes.setdefault(n["分類"], []).append(n)
+    body = "".join(f'<section class="wrap sub"><h2>{e(g)}</h2>' + "".join(
+        link(n["リンク"], f'<span>{pick(n, "題名", "Title")}</span><span class="meta">{pick(n, "説明", "Description")}</span>', "news-row", base) for n in rows)
+        + "</section>" for g, rows in notes.items()) or f'<section class="wrap sub"><p>{ui["empty"]}</p></section>'
+    page("note", "Note | Masaru Hitomi", f'<div class="wrap page"><h1>Note</h1><p class="intro">{s("ノートの説明")}</p></div>{body}')
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:  # 動作確認用: python build.py 手元のファイル.xlsx
+        content = read_book(Path(sys.argv[1]).read_bytes())
+        SAVED.write_text(json.dumps(content, ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
+        content = load()
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    if (ROOT / "files").is_dir():
+        shutil.copytree(ROOT / "files", OUT / "files")
+    for lang in ("ja", "en"):
+        build(content, lang)
+    print("完成:", len(list(OUT.rglob("*.html"))), "ページ")

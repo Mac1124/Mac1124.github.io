@@ -1,0 +1,784 @@
+{
+ "Settings": [
+  {
+   "項目": "氏名",
+   "日本語": "人見 将",
+   "English": "Masaru Hitomi"
+  },
+  {
+   "項目": "所属",
+   "日本語": "東北大学 大学院情報科学研究科 助教",
+   "English": "Assistant Professor, Graduate School of Information Science, Tohoku University"
+  },
+  {
+   "項目": "分野",
+   "日本語": "物性理論、情報統計力学、量子計算",
+   "English": "Condensed matter theory, information statistical mechanics, quantum computing"
+  },
+  {
+   "項目": "紹介文",
+   "日本語": "固体電子論を中心とした物性理論物理、情報統計力学、量子計算機の社会実装に興味があります。共同研究等のご相談は大歓迎です。",
+   "English": "I am interested in theoretical condensed matter physics, information statistical mechanics, and social implementation of quantum computing. I welcome your inquiries for collaborative research and other opportunities."
+  },
+  {
+   "項目": "研究1の題",
+   "日本語": "物性理論",
+   "English": "Condensed matter theory"
+  },
+  {
+   "項目": "研究1の説明",
+   "日本語": "ねじれ二層グラフェンの準結晶や黒リン・青リンの単層膜を対象に、ランダウ準位、光学応答、トポロジカルな端状態を研究しています。",
+   "English": "I study Landau levels, optical responses and topological edge states in quasicrystalline twisted bilayer graphene and in monolayer black and blue phosphorene."
+  },
+  {
+   "項目": "研究2の題",
+   "日本語": "情報統計力学",
+   "English": "Information statistical mechanics"
+  },
+  {
+   "項目": "研究2の説明",
+   "日本語": "最大エントロピー法による信号再構成の限界と相転移を、レプリカ解析で調べています。",
+   "English": "I use replica analysis to study the limits and phase transitions of signal reconstruction with the maximum entropy method."
+  },
+  {
+   "項目": "研究3の題",
+   "日本語": "量子計算の社会実装",
+   "English": "Quantum computing in society"
+  },
+  {
+   "項目": "研究3の説明",
+   "日本語": "量子アニーリングを、物流倉庫の搬送経路や社会指標の最適化などに応用しています。",
+   "English": "I apply quantum annealing to problems such as vehicle routing in logistics warehouses and the optimization of social indicators."
+  },
+  {
+   "項目": "連絡の呼びかけ",
+   "日本語": "共同研究等のご相談は大歓迎です。",
+   "English": "Inquiries about collaboration are welcome."
+  },
+  {
+   "項目": "メール",
+   "日本語": "masaru.hitomi.e5_at_tohoku.ac.jp",
+   "English": "masaru.hitomi.e5_at_tohoku.ac.jp"
+  },
+  {
+   "項目": "ノートの説明",
+   "日本語": "過去に自分用に（主に日本語で）作成したノートをあげています。自由に使ってください。ただし、個人利用のためのものなので、間違いがあるかもしれません。その場合は、元論文にあたるなどしてください。誤植や計算の間違い、ご質問等はお気軽にご連絡ください。",
+   "English": "Notes I wrote for my own use, mostly in Japanese. Feel free to use them. They may contain mistakes, so please check the original papers. Corrections and questions are welcome."
+  }
+ ],
+ "News": [
+  {
+   "日付": "2026.10.22",
+   "種別": "論文投稿",
+   "Type": "Preprint",
+   "本文": "量子アニーリングの最適化と公平サンプリングの論文",
+   "Text": "Paper on optimization versus fair sampling in quantum annealing",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://arxiv.org/abs/2610.29035",
+   "注目": ""
+  },
+  {
+   "日付": "2026.08.19",
+   "種別": "Editors' Suggestion",
+   "Type": "Editors' Suggestion",
+   "本文": "Landau levels and magneto-optics in 30° quasi-periodic twisted bilayer graphene",
+   "Text": "",
+   "補足": "Physical Review B に掲載されました",
+   "Note": "Published in Physical Review B",
+   "リンク": "https://journals.aps.org/prb/abstract/10.1103/fs49-9zrj",
+   "注目": "○"
+  },
+  {
+   "日付": "2026.07.29",
+   "種別": "論文投稿",
+   "Type": "Preprint",
+   "本文": "生産年齢人口の増加に向けた社会指標の最適化の論文",
+   "Text": "Paper on optimizing social indicators for working-age population growth",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://arxiv.org/abs/2607.25170",
+   "注目": ""
+  },
+  {
+   "日付": "2026.04.20",
+   "種別": "論文投稿",
+   "Type": "Preprint",
+   "本文": "30°ねじれ二層グラフェンのランダウ準位と磁気光学の論文",
+   "Text": "Paper on Landau levels and magneto-optics in 30° twisted bilayer graphene",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://arxiv.org/abs/2604.18854",
+   "注目": ""
+  },
+  {
+   "日付": "2026.03.03",
+   "種別": "講義",
+   "Type": "Lecture",
+   "本文": "ワルシャワ大学で量子計算の入門ワークショップを共同開催",
+   "Text": "Co-organized the Introductory Workshop on Quantum Computing at the University of Warsaw, Poland",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://altema.is.tohoku.ac.jp/expo/poland/en/",
+   "注目": ""
+  },
+  {
+   "日付": "2025.12.02",
+   "種別": "論文掲載",
+   "Type": "Published",
+   "本文": "物流倉庫の搬送経路最適化の論文が Scientific Reports に掲載",
+   "Text": "Paper on route optimization in logistics warehouses published in Scientific Reports",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://www.nature.com/articles/s41598-025-28481-w",
+   "注目": ""
+  },
+  {
+   "日付": "2025.11.11",
+   "種別": "報道",
+   "Type": "Media",
+   "本文": "日本経済新聞で研究成果が紹介されました",
+   "Text": "Research featured in the Nikkei",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://www.nikkei.com/article/DGXZQOSG1110B0R11C25A1000000/",
+   "注目": ""
+  },
+  {
+   "日付": "2025.10.23",
+   "種別": "論文掲載",
+   "Type": "Published",
+   "本文": "最大エントロピー法の再構成限界の論文が Physical Review Research に掲載",
+   "Text": "Paper on the maximum entropy method published in Physical Review Research",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://journals.aps.org/prresearch/abstract/10.1103/bg58-lpt2",
+   "注目": ""
+  },
+  {
+   "日付": "2025.10.23",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "16th APPC（海口）で招待講演",
+   "Text": "Invited short talk at the 16th APPC in Haikou",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://appc16.scimeeting.cn/",
+   "注目": ""
+  },
+  {
+   "日付": "2025.09.16",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "日本物理学会（広島大学）で共同研究者とともに口頭発表",
+   "Text": "Oral presentations with co-authors at the JPS Meeting 2025, Hiroshima University",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://onsite.gakkai-web.net/jps/jps_search/2025au/data2/search/index.html",
+   "注目": ""
+  },
+  {
+   "日付": "2025.08.29",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "Interactive Cadet Program Meeting（大阪）で招待講演",
+   "Text": "Invited talk at the Interactive Cadet Program Meeting in Osaka",
+   "補足": "",
+   "Note": "",
+   "リンク": "",
+   "注目": ""
+  },
+  {
+   "日付": "2025.07.25",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "EP2DS 2025（セントルイス）でポスター発表",
+   "Text": "Poster presentation at EP2DS 2025 in St. Louis",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://ep2ds26mss22.wustl.edu/speakers/",
+   "注目": ""
+  },
+  {
+   "日付": "2025.07.13",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "Statphys29（フィレンツェ）で共同研究者とともにポスター発表",
+   "Text": "Poster presentations with co-authors at Statphys29 in Firenze",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://statphys29.org/general-info/",
+   "注目": ""
+  },
+  {
+   "日付": "2025.06.14",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "AQC 2025（バンクーバー）で共同研究者がポスター発表",
+   "Text": "Poster presentations by co-authors at AQC 2025 in Vancouver",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://aqc25.phas.ubc.ca/poster-sessions/",
+   "注目": ""
+  },
+  {
+   "日付": "2025.04.12",
+   "種別": "論文投稿",
+   "Type": "Preprint",
+   "本文": "最大エントロピー法の再構成限界と相転移の論文",
+   "Text": "Paper on the reconstruction limit and phase transition of the maximum entropy method",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://arxiv.org/abs/2504.03095",
+   "注目": ""
+  },
+  {
+   "日付": "2025.03.27",
+   "種別": "講義",
+   "Type": "Lecture",
+   "本文": "台湾の NPTU で量子計算の講義「QI4U」を共同開催",
+   "Text": "Co-organized the quantum computing lectures QI4U at NPTU, Taiwan",
+   "補足": "",
+   "Note": "",
+   "リンク": "https://altema.is.tohoku.ac.jp/QI4UTaiwan/",
+   "注目": ""
+  },
+  {
+   "日付": "2025.03.17",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "APS Global Summit 2025（アナハイム）で口頭発表",
+   "Text": "Oral presentation at the APS Global Summit 2025 in Anaheim",
+   "補足": "",
+   "Note": "",
+   "リンク": "",
+   "注目": ""
+  },
+  {
+   "日付": "2024.11.15",
+   "種別": "発表",
+   "Type": "Talk",
+   "本文": "台湾の NTHU で招待講演",
+   "Text": "Invited talk at NTHU, Taiwan",
+   "補足": "",
+   "Note": "",
+   "リンク": "",
+   "注目": ""
+  }
+ ],
+ "Publications": [
+  {
+   "年": "2026",
+   "著者": "M. Hitomi, M. Ohzeki",
+   "題名": "Optimization versus fair sampling in quantum annealing: An exactly characterized frustrated Ising benchmark",
+   "掲載誌": "arXiv (preprint)",
+   "リンク": "",
+   "arXiv": "https://arxiv.org/abs/2610.29035",
+   "トップ表示": ""
+  },
+  {
+   "年": "2026",
+   "著者": "M. Kanebako, A. S. Koshikawa, M. Hitomi, T. Tanaka, M. Chiba, M. Mori, M. Ohzeki",
+   "題名": "Robust Wavelength Selection for Partial Least Squares Sugar Content Estimation Using Combinatorial Bayesian Optimization",
+   "掲載誌": "arXiv (preprint)",
+   "リンク": "",
+   "arXiv": "https://arxiv.org/abs/2607.27645",
+   "トップ表示": ""
+  },
+  {
+   "年": "2026",
+   "著者": "H. Wada, S. Miyamoto, T. Ogawa, K. Uehara, M. Hitomi, M. Ohzeki",
+   "題名": "QUBO-Based Optimization of Social Indicator Configurations for Working-Age Population Growth",
+   "掲載誌": "arXiv (preprint)",
+   "リンク": "",
+   "arXiv": "https://arxiv.org/abs/2607.25170",
+   "トップ表示": ""
+  },
+  {
+   "年": "2026",
+   "著者": "M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Landau levels and magneto-optics in 30° quasi-periodic twisted bilayer graphene",
+   "掲載誌": "Physical Review B 114, 105412",
+   "リンク": "https://journals.aps.org/prb/abstract/10.1103/fs49-9zrj",
+   "arXiv": "https://arxiv.org/abs/2604.18854",
+   "トップ表示": "○"
+  },
+  {
+   "年": "2025",
+   "著者": "T. N. Quang, K. Matsuyama, K. Shimizu, H. Sugano, E. Kurimoto, M. Miki, J. Suzuki, Z. Chen, H. M. Waidyasooriya, M. Hariyama, M. Hitomi, K. Sawamura, M. Ohzeki",
+   "題名": "Quantum annealing-based route optimization for commercial AGV operating systems in large-scale logistics warehouses",
+   "掲載誌": "Scientific Reports 15, 44047",
+   "リンク": "https://www.nature.com/articles/s41598-025-28481-w",
+   "arXiv": "",
+   "トップ表示": ""
+  },
+  {
+   "年": "2025",
+   "著者": "M. Hitomi, M. Ohzeki",
+   "題名": "Typical reconstruction limit and phase transition of maximum entropy method",
+   "掲載誌": "Physical Review Research 7, 043091",
+   "リンク": "https://journals.aps.org/prresearch/abstract/10.1103/bg58-lpt2",
+   "arXiv": "https://arxiv.org/abs/2504.03095",
+   "トップ表示": "○"
+  },
+  {
+   "年": "2022",
+   "著者": "T. Tenta, M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Topological edge and corner states and fractional corner charges in blue phosphorene",
+   "掲載誌": "Physical Review B 105 (7), 075407",
+   "リンク": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.105.075407",
+   "arXiv": "https://arxiv.org/abs/2112.11735",
+   "トップ表示": ""
+  },
+  {
+   "年": "2021",
+   "著者": "M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Multiorbital edge and corner states in black phosphorene",
+   "掲載誌": "Physical Review B 104 (12), 125302",
+   "リンク": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.104.125302",
+   "arXiv": "https://arxiv.org/abs/2105.05402",
+   "トップ表示": "○"
+  },
+  {
+   "年": "2020",
+   "著者": "W. Yamaguchi, K. Hisayoshi, M. Hitomi, C. Uyeda, K. Terada",
+   "題名": "Mixing ratio of solid CO2-graphite mixtures estimated by a principle of magnetic separation performed in a microgravity area",
+   "掲載誌": "American Institute of Physics Advances 10, 035314",
+   "リンク": "https://pubs.aip.org/aip/adv/article/10/3/035314/1037596/Detection-of-mixing-ratio-of-binary-mixture",
+   "arXiv": "",
+   "トップ表示": ""
+  },
+  {
+   "年": "2018",
+   "著者": "M. Hitomi, W. Yamaguchi, K. Hisayoshi, C. Uyeda",
+   "題名": "Nondestructive method to determine mixing ratio of a binary-mixture particle orientated to investigate material compositions of icy particles in the outer solar system",
+   "掲載誌": "Planetary and Space Science, 104580",
+   "リンク": "https://www.sciencedirect.com/science/article/abs/pii/S0032063317305020",
+   "arXiv": "",
+   "トップ表示": ""
+  }
+ ],
+ "Talks": [
+  {
+   "区分": "Invited talks / Seminars",
+   "時期": "2025.10",
+   "発表者": "M. Hitomi, M. Ohzeki",
+   "題名": "Phase Transitions in Signal Reconstruction via the Maximum Entropy Method",
+   "会議": "16th APPC, Haikou, China"
+  },
+  {
+   "区分": "Invited talks / Seminars",
+   "時期": "2025.08",
+   "発表者": "M. Hitomi",
+   "題名": "Publish or Perish, or...",
+   "会議": "Interactive Cadet Program Meeting 2025, Osaka, Japan"
+  },
+  {
+   "区分": "Invited talks / Seminars",
+   "時期": "2024.11",
+   "発表者": "M. Hitomi",
+   "題名": "Typical reconstruction limit and phase transition of maximum entropy method",
+   "会議": "2024 Bilateral Workshop between Tohoku univ. & NTHU, Shinju, Taiwan"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2025.07",
+   "発表者": "M. Hitomi, M. Ohzeki",
+   "題名": "Phase transition in reconstruction performance of Maximum entropy method",
+   "会議": "EP2DS2025, Saint Louis, the US"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2025.07",
+   "発表者": "M. Hitomi, M. Ohzeki",
+   "題名": "Phase transition in signal reconstruction based on maximum entropy method",
+   "会議": "Statphys 2025, Firenze, Italy"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2025.07",
+   "発表者": "H. Aita, M. Hitomi, M. Ohzeki",
+   "題名": "Replica Analysis of Factorization Machines with 1-Dimensional Latent Vectors",
+   "会議": "Statphys 2025, Firenze, Italy"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2025.06",
+   "発表者": "K. Wada, R. Ogawa, S. Miyamoto, K. Uehara, M. Hitomi, M. Ohzeki",
+   "題名": "Application of Quantum Annealing to Combinatorial Optimization: Predicting and Enhancing Population Growth Rates Based on Municipal Characteristics",
+   "会議": "Adiabatic Quantum Computing 2025, Vancouver, Canada"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2025.06",
+   "発表者": "M. Kanebako, A. S. Koshikawa, M. Hitomi, M. Ohzeki, T. Tanaka, Y. Chiba",
+   "題名": "Robust Wavelength Subset Optimization Using Bayesian Combinatorial Search for PLS-Based Sugar Content Estimation",
+   "会議": "Adiabatic Quantum Computing 2025, Vancouver, Canada"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2022.11",
+   "発表者": "T. Tani, M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Topological edge and corner states and fractional corner charges in blue phosphorene",
+   "会議": "Recent Progress in Graphene and Two-dimensional Materials Research Conference, Kyoto, Japan"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2022.11",
+   "発表者": "T. Tani, M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Topological edge and corner states and fractional corner charges in blue phosphorene",
+   "会議": "Novel Quantum States in Condensed Matter 2022, Kyoto, Japan"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2022.09",
+   "発表者": "T. Tani, M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Topological edge and corner states and fractional corner charges in blue phosphorene",
+   "会議": "Graphene week, München, Germany"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2022.07",
+   "発表者": "M. Hitomi, M. Koshino",
+   "題名": "Quasi band approach for twisted bilayer quasicrystal",
+   "会議": "NEP2DM, San Sebastian, Spain"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2022.06",
+   "発表者": "T. Tani, M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Topological edge and corner states and fractional corner charges in blue phosphorene",
+   "会議": "The 22nd International Conference on the Science and Application of Nanotubes and Low-Dimensional Materials, Suwon, Republic of Korea"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2021.11",
+   "発表者": "M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Multi-orbital nature of topological edge and corner states in black phosphorene",
+   "会議": "EP2DS, Online"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2021.10",
+   "発表者": "M. Hitomi, T. Kawakami, M. Koshino",
+   "題名": "Multi-orbital edge and corner states of monolayer black phosphorene",
+   "会議": "Recent Progress in Graphene and Two-dimensional Materials Research Conference, Online"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2019.12",
+   "発表者": "M. Hitomi, M. Koshino",
+   "題名": "Topological edge states of monolayer black phosphorene",
+   "会議": "Materials Research Meeting, Yokohama, Japan"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2019.11",
+   "発表者": "M. Hitomi, M. Koshino",
+   "題名": "Topological edge states of monolayer black phosphorene",
+   "会議": "International Symposium for Nano Science, Osaka, Japan"
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2019.10",
+   "発表者": "W. Yamaguchi, K. Hisayoshi, M. Hitomi, C. Uyeda",
+   "題名": "Mixing ratio of solid CO2-graphite mixtures estimated by a principle of magnetic separation performed in a microgravity area",
+   "会議": "Conference on Magnetism and Magnetic Materials, Las Vegas, the U.S."
+  },
+  {
+   "区分": "Conferences (peer-reviewed)",
+   "時期": "2019.10",
+   "発表者": "M. Hitomi, M. Koshino",
+   "題名": "Bulk-Edge correspondence of black phosphorene",
+   "会議": "Recent Progress in Graphene and Two-dimensional Materials Research Conference, Matsue, Japan"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2025.09",
+   "発表者": "人見 将, 大関 真之",
+   "題名": "レプリカ解析による最大エントロピー法のデフォルトモデル依存性評価",
+   "会議": "日本物理学会, 広島大学"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2025.09",
+   "発表者": "矢代 開士, 大関 真之, 人見 将",
+   "題名": "量子多体系へのスパースモデリングの応用における推定手法の検証",
+   "会議": "日本物理学会, 広島大学"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2025.09",
+   "発表者": "會田 裕樹, 人見 将, 大関 真之",
+   "題名": "ランク1のFactorization Machinesの統計力学的解析",
+   "会議": "日本物理学会, 広島大学"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2025.09",
+   "発表者": "和田 隼輝, 小川 立誠, 宮本 誠也, 植原 一希, 人見 将, 大関 真之",
+   "題名": "社会指標による生産年齢人口増加率のQUBO表現と量子アニーリングによる最適化",
+   "会議": "日本物理学会, 広島大学"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2025.03",
+   "発表者": "M. Hitomi, M. Ohzeki",
+   "題名": "Typical reconstruction limit and phase transition of maximum entropy method",
+   "会議": "APS Global Summit 2025"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2022.03",
+   "発表者": "谷 天太, 人見 将, 川上 拓人, 越野 幹人",
+   "題名": "青リンにおけるトポロジカルエッジ・コーナー状態と分数コーナー電荷",
+   "会議": "日本物理学会, オンライン"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2021.03",
+   "発表者": "人見 将, 川上 拓人, 越野 幹人",
+   "題名": "単層黒リンのエッジおよびコーナー状態",
+   "会議": "日本物理学会, オンライン"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2020.03",
+   "発表者": "人見 将, 大槻 道夫",
+   "題名": "MR 流体の数値シミュレーション",
+   "会議": "日本物理学会（開催中止、受理済）"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2019.09",
+   "発表者": "人見 将, 越野 幹人",
+   "題名": "単層黒リンのトポロジカル表面状態",
+   "会議": "日本物理学会, 岐阜大学"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2018.03",
+   "発表者": "植田 千秋, 山口 若菜, 人見 将, 久好 圭治, 寺田 健太郎",
+   "題名": "反磁性有機結晶を不飽和度によって磁気分離する試み",
+   "会議": "日本物理学会"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2017.11",
+   "発表者": "人見 将, 植田 千秋",
+   "題名": "磁気並進運動を用いた混合固体の質量比測定",
+   "会議": "日本磁気科学会, 京都大学"
+  },
+  {
+   "区分": "Conferences",
+   "時期": "2017.03",
+   "発表者": "人見 将, et al.",
+   "題名": "磁気並進運動を用いた〜モル比計測",
+   "会議": "日本物理学会, 岩手大学"
+  }
+ ],
+ "Career": [
+  {
+   "区分": "Job experience",
+   "期間": "2024.04 –",
+   "日本語": "東北大学 大学院情報科学研究科 助教",
+   "English": "Assistant Professor (Research), Graduate School of Information Science, Tohoku University",
+   "トップ表示": "○"
+  },
+  {
+   "区分": "Job experience",
+   "期間": "2025.01 – 2025.03",
+   "日本語": "ワルシャワ大学 物理学部 客員研究員",
+   "English": "Visiting Researcher, Faculty of Physics, University of Warsaw",
+   "トップ表示": "○"
+  },
+  {
+   "区分": "Job experience",
+   "期間": "2021.11 – 2022.05",
+   "日本語": "大阪大学 全学教育推進機構 リサーチ・アシスタント",
+   "English": "Research Assistant, The Center for Education in Liberal Arts and Sciences, The University of Osaka",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Job experience",
+   "期間": "2021.04 – 2024.03",
+   "日本語": "日本学術振興会 特別研究員（DC1）",
+   "English": "JSPS Research Fellowship for Young Scientists (DC1)",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Job experience",
+   "期間": "2019.10 – 2020.06",
+   "日本語": "一般社団法人 SINAPS 理事",
+   "English": "Director, SINAPS (general incorporated association)",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Job experience",
+   "期間": "2019.04 – 2024.03",
+   "日本語": "大阪大学 インタラクティブ物質科学・カデットプログラム",
+   "English": "Interactive Material Science Cadet program, The University of Osaka",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Organizer / Committee",
+   "期間": "2026.03",
+   "日本語": "量子計算入門ワークショップ（ワルシャワ大学、ポーランド）オーガナイザー",
+   "English": "Organizer, Introductory Workshop of Quantum Computing, University of Warsaw, Poland",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Organizer / Committee",
+   "期間": "2025.03",
+   "日本語": "Quantum Infinite for You（NPTU、台湾）共同オーガナイザー",
+   "English": "Co-organizer, Quantum Infinite for You, NPTU, Taiwan",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Organizer / Committee",
+   "期間": "2026.04 –",
+   "日本語": "Quantum Innovation 2026 委員",
+   "English": "Committee, Quantum Innovation 2026",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Organizer / Committee",
+   "期間": "2025.04 – 2026.03",
+   "日本語": "Quantum Innovation 2025 委員",
+   "English": "Committee, Quantum Innovation 2025",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Organizer / Committee",
+   "期間": "2024.05 – 2025.03",
+   "日本語": "Quantum Innovation 2024 委員",
+   "English": "Committee, Quantum Innovation 2024",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Internship",
+   "期間": "2020.05 – 2024.03",
+   "日本語": "株式会社シグマアイ インターンシップ",
+   "English": "Internship, Sigma-i Co. Ltd.",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Education",
+   "期間": "2021.04 – 2024.03",
+   "日本語": "大阪大学 理学研究科 物理学専攻 博士後期課程（Ph.D.）",
+   "English": "Ph.D., Dept. of Physics, School of Science, The University of Osaka",
+   "トップ表示": "○"
+  },
+  {
+   "区分": "Education",
+   "期間": "2019.04 – 2021.03",
+   "日本語": "大阪大学 理学研究科 物理学専攻 博士前期課程（修士）",
+   "English": "Master, Dept. of Physics, School of Science, The University of Osaka",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Education",
+   "期間": "2015.04 – 2019.03",
+   "日本語": "大阪大学 理学部 物理学科（学士）",
+   "English": "Bachelor, Dept. of Physics, School of Science, The University of Osaka",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Education",
+   "期間": "2011.04 – 2014.03",
+   "日本語": "寝屋川高等学校",
+   "English": "Neyagawa High School",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Teaching",
+   "期間": "2025.04 – 2026.03",
+   "日本語": "東北大学 修士論文指導",
+   "English": "Master thesis supervisor, Tohoku University",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Teaching",
+   "期間": "2024.10 – 2025.03",
+   "日本語": "東北大学 修士論文指導",
+   "English": "Master thesis supervisor, Tohoku University",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Teaching",
+   "期間": "2022.04 – 2022.08",
+   "日本語": "大阪大学 全学教育推進機構 ティーチング・フェロー",
+   "English": "Teaching Fellow, The Center for Education in Liberal Arts and Sciences, The University of Osaka",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Teaching",
+   "期間": "2019.04 – 2020.03",
+   "日本語": "大阪大学 全学教育推進機構 ティーチング・アシスタント",
+   "English": "Teaching Assistant, The Center for Education in Liberal Arts and Sciences, The University of Osaka",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Teaching",
+   "期間": "2019.04 – 2020.03",
+   "日本語": "大阪大学 理学研究科 ティーチング・アシスタント",
+   "English": "Teaching Assistant, Graduate School of Sciences, The University of Osaka",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Awards",
+   "期間": "2020.11",
+   "日本語": "文芸誌の賞（文芸社、毎日新聞社）",
+   "English": "A Literary Magazine Award (Bungeisha Publishing Co., Ltd. / The Mainichi Newspapers Co., Ltd.)",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Awards",
+   "期間": "2020.04",
+   "日本語": "独創的教育研究活動賞（大阪大学 カデットプログラム）",
+   "English": "Award for Original Educational Research Activities (Cadet program, The University of Osaka)",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Awards",
+   "期間": "2017.05",
+   "日本語": "優秀賞（大阪大学）",
+   "English": "Excellence Award (The University of Osaka)",
+   "トップ表示": ""
+  },
+  {
+   "区分": "Awards",
+   "期間": "2017.03",
+   "日本語": "SIA賞（第6回サイエンス・インカレ、文部科学省）",
+   "English": "SIA Award (6th Science Intercollege by MEXT, Japan)",
+   "トップ表示": ""
+  }
+ ],
+ "Notes": [],
+ "Links": [
+  {
+   "名前": "researchmap",
+   "URL": "https://researchmap.jp/MasaruHitomi"
+  },
+  {
+   "名前": "Google Scholar",
+   "URL": "https://scholar.google.com/citations?user=wOO2ew0AAAAJ"
+  },
+  {
+   "名前": "X",
+   "URL": "https://x.com/Kritik_Kant"
+  },
+  {
+   "名前": "note",
+   "URL": "https://note.com/masa_zakki"
+  },
+  {
+   "名前": "LinkedIn",
+   "URL": ""
+  },
+  {
+   "名前": "Facebook",
+   "URL": "https://facebook.com/profile.php?id=100015577331382"
+  }
+ ]
+}
