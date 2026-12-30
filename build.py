@@ -13,7 +13,8 @@ TABS = {
     "Talks": ["区分", "時期", "発表者", "題名", "会議"],
     "Career": ["区分", "期間", "日本語", "English", "トップ表示"],
     "Notes": ["分類", "題名", "Title", "説明", "Description", "リンク"],
-    "Diary": ["日付", "題名", "本文"],
+    "Diary": ["日付", "題名", "本文", "写真"],
+    "Works": ["題名", "分類", "リンク", "サムネイル"],
     "Links": ["名前", "URL"],
 }
 
@@ -37,7 +38,7 @@ def read_book(raw):
     data = {}
     for tab, cols in TABS.items():
         if tab not in book.sheetnames:
-            if tab == "Diary":
+            if tab in ("Diary", "Works"):
                 data[tab] = []
                 continue
             raise ValueError(f"シート「{tab}」がありません")
@@ -138,7 +139,7 @@ def build(data, lang):
         return seen.items()
 
     nav = [("index.html#research", "Research"), ("publications.html", "Publications"), ("news.html", "News"),
-           ("profile.html", "Profile"), ("note.html", "Note")]
+           ("profile.html", "Profile"), ("note.html", "Note"), ("gallery.html", "Gallery")]
 
     def page(name, title, main, hero=""):
         other = ("en/" if ja else "../") + ("" if name == "index" else name + ".html")
@@ -221,16 +222,41 @@ def build(data, lang):
     research = "".join(f'<h3>{e(g)}</h3>' + "".join(
         link(n["リンク"], f'<span>{pick(n, "題名", "Title")}</span><span class="meta">{pick(n, "説明", "Description")}</span>', "news-row", base) for n in rows)
         for g, rows in notes.items()) or f'<p class="empty">{ui["empty"]}</p>'
-    diary = "".join(f'<article class="diary"><p class="meta">{e(d["日付"])}</p><h3>{e(d["題名"])}</h3>'
-                    + "".join(f'<p>{e(p)}</p>' for p in d["本文"].split("\n") if p.strip()) + "</article>"
-                    for d in data.get("Diary", [])) or f'<p class="empty">{ui["empty"]}</p>'
     if ja:
-        left = f'<div class="note-col"><h2>研究ノート</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
-        right = f'<div class="note-col diary-col"><h2>AIを仲間外れにして書くノート</h2><p class="intro">AIを一切使わずに、日常の色々やなんとなく感じたことを書いています。</p>{diary}</div>'
+        body = f'<div class="note-col"><h2>研究ノート</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
     else:
-        left = f'<div class="note-col"><h2>Research &amp; teaching notes</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
-        right = f'<div class="note-col diary-col"><h2>Notes written without AI</h2>{diary}</div>'
-    page("note", "Note | Masaru Hitomi", f'<div class="wrap page"><h1>Note</h1></div><section class="wrap sub first"><div class="note-cols">{left}{right}</div></section>')
+        body = f'<div class="note-col"><h2>Research &amp; teaching notes</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
+    page("note", "Note | Masaru Hitomi", f'<div class="wrap page"><h1>Note</h1></div><section class="wrap sub first narrow">{body}</section>')
+
+    entries = {}
+    for d in data.get("Diary", []):
+        m = re.match(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})", d["日付"])
+        if m:
+            entries["%s-%02d-%02d" % (m[1], int(m[2]), int(m[3]))] = {
+                "t": d["題名"], "b": d["本文"], "p": safe(d.get("写真", ""))}
+    frames = ""
+    for w in data.get("Works", []):
+        thumb = safe(w.get("サムネイル", ""))
+        inner = (f'<img src="{e(thumb if thumb.startswith("http") else base + thumb)}" alt="">' if thumb
+                 else f'<span class="empty-frame">{"未 制 作" if ja else "in preparation"}</span>')
+        plate = f'<div class="plate"><p class="t">{e(w["題名"])}</p><p class="y">{e(w["分類"])}</p></div>'
+        mat = f'<div class="mat"><div class="inner"><div class="canvas">{inner}</div></div></div>'
+        frames += link(w["リンク"], mat + plate, "frame", base)
+    if ja:
+        g_main = f'''<div class="wrap page"><h1>Gallery</h1><p class="intro">研究や仕事とは関係のないものを置いておく部屋です。</p></div>
+<section class="wrap sub first"><h2>AIを仲間外れにして書く日記</h2>
+<p class="intro">AIを一切使わずに、日常の色々やなんとなく感じたことを書いています。</p>
+<div class="cal-head"><button type="button" id="cal-prev" aria-label="前の月">‹</button><span id="cal-label"></span><button type="button" id="cal-next" aria-label="次の月">›</button></div>
+<div class="cal" id="cal"></div>
+<div class="entry" id="cal-entry" hidden></div>
+<p class="empty" id="cal-empty" hidden>まだ書き込みはありません。</p></section>
+<section class="wrap sub"><h2>趣味の作品群</h2><div class="frames">{frames}</div></section>
+<script type="application/json" id="diary-data">{json.dumps(entries, ensure_ascii=False).replace("<", "\\u003c")}</script>
+<script defer src="{base}assets/gallery.js"></script>'''
+    else:
+        g_main = f'''<div class="wrap page"><h1>Gallery</h1><p class="intro">A room for things unrelated to research and work.</p></div>
+<section class="wrap sub"><h2>趣味の作品群</h2><div class="frames">{frames}</div></section>'''
+    page("gallery", "Gallery | Masaru Hitomi", g_main)
 
 
 if __name__ == "__main__":
