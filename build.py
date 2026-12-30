@@ -162,9 +162,10 @@ def build(data, lang):
 <link rel="icon" href="{base}assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="{base}assets/style.css">
 {f'<script type="module" src="{base}assets/hero.js"></script>' if hero else ""}
+<script defer src="{base}assets/enhance.js"></script>
 </head>
 <body>
 {hero.replace("@HEADER@", header) if hero else header}

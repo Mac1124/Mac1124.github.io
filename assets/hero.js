@@ -156,7 +156,7 @@ const t = this.time;
 if (t < before) this.seed();
 if (t > 17 && t < 43) {
 const glass = t > 31.5;
-const temp = glass ? 3.4 - 3.1 * sm(32, 40, t) : 8 - 5 * sm(19, 27, t);
+const temp = (glass ? 3.4 - 3.1 * sm(32, 40, t) : 8 - 5 * sm(19, 27, t)) * (window.__heroTemp || 1); if (window.__heroQuench) { window.__heroQuench = false; this.seed(); }
 this.left += dt * 18 * N * N;
 const c = Math.floor(this.left);
 this.left -= c;
@@ -184,7 +184,7 @@ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, thi
 gl.viewport(0, 0, w, h);
 gl.uniform2f(u.R, w, h);
 gl.uniform1f(u.T, t);
-gl.uniform1f(u.A, t < 30 ? 0.035 + (Math.PI / 6 - 0.035) * sm(0, 13, t) : 0.035);
+gl.uniform1f(u.A, Math.max(0.01, (t < 30 ? 0.035 + (Math.PI / 6 - 0.035) * sm(0, 13, t) : 0.035) + (window.__heroAngleOff || 0)));
 gl.uniform1f(u.S, S);
 gl.uniform1f(u.Q, Q);
 gl.uniform1f(u.L, 1 - sm(31, 34, t) + back);
