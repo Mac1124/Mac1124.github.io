@@ -13,6 +13,7 @@ TABS = {
     "Talks": ["区分", "時期", "発表者", "題名", "会議"],
     "Career": ["区分", "期間", "日本語", "English", "トップ表示"],
     "Notes": ["分類", "題名", "Title", "説明", "Description", "リンク"],
+    "Diary": ["日付", "題名", "本文"],
     "Links": ["名前", "URL"],
 }
 
@@ -36,6 +37,9 @@ def read_book(raw):
     data = {}
     for tab, cols in TABS.items():
         if tab not in book.sheetnames:
+            if tab == "Diary":
+                data[tab] = []
+                continue
             raise ValueError(f"シート「{tab}」がありません")
         rows = list(book[tab].iter_rows(values_only=True))
         head = [text(c) for c in rows[0]] if rows else []
@@ -212,10 +216,19 @@ def build(data, lang):
     notes = {}
     for n in data["Notes"]:
         notes.setdefault(n["分類"], []).append(n)
-    body = "".join(f'<section class="wrap sub"><h2>{e(g)}</h2>' + "".join(
+    research = "".join(f'<h3>{e(g)}</h3>' + "".join(
         link(n["リンク"], f'<span>{pick(n, "題名", "Title")}</span><span class="meta">{pick(n, "説明", "Description")}</span>', "news-row", base) for n in rows)
-        + "</section>" for g, rows in notes.items()) or f'<section class="wrap sub"><p>{ui["empty"]}</p></section>'
-    page("note", "Note | Masaru Hitomi", f'<div class="wrap page"><h1>Note</h1><p class="intro">{s("ノートの説明")}</p></div>{body}')
+        for g, rows in notes.items()) or f'<p class="empty">{ui["empty"]}</p>'
+    diary = "".join(f'<article class="diary"><p class="meta">{e(d["日付"])}</p><h3>{e(d["題名"])}</h3>'
+                    + "".join(f'<p>{e(p)}</p>' for p in d["本文"].split("\n") if p.strip()) + "</article>"
+                    for d in data.get("Diary", [])) or f'<p class="empty">{ui["empty"]}</p>'
+    if ja:
+        left = f'<div class="note-col"><h2>研究・教育ノート</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
+        right = f'<div class="note-col diary-col"><h2>AIを仲間外れにして書くノート</h2>{diary}</div>'
+    else:
+        left = f'<div class="note-col"><h2>Research &amp; teaching notes</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
+        right = f'<div class="note-col diary-col"><h2>Notes written without AI</h2>{diary}</div>'
+    page("note", "Note | Masaru Hitomi", f'<div class="wrap page"><h1>Note</h1></div><section class="wrap sub first"><div class="note-cols">{left}{right}</div></section>')
 
 
 if __name__ == "__main__":
