@@ -160,6 +160,8 @@ def build(data, lang):
 <meta property="og:description" content="{s("紹介文")}">
 <meta property="og:image" content="{site}assets/hero.jpg">
 <meta name="theme-color" content="#0E1014">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-682M34JX3N"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-682M34JX3N');</script>
 <link rel="canonical" href="{site}{path}">
 <link rel="alternate" hreflang="ja" href="{jp}">
 <link rel="alternate" hreflang="en" href="{en}">
