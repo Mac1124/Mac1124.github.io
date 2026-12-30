@@ -223,8 +223,8 @@ def build(data, lang):
                     + "".join(f'<p>{e(p)}</p>' for p in d["本文"].split("\n") if p.strip()) + "</article>"
                     for d in data.get("Diary", [])) or f'<p class="empty">{ui["empty"]}</p>'
     if ja:
-        left = f'<div class="note-col"><h2>研究・教育ノート</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
-        right = f'<div class="note-col diary-col"><h2>AIを仲間外れにして書くノート</h2>{diary}</div>'
+        left = f'<div class="note-col"><h2>研究ノート</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
+        right = f'<div class="note-col diary-col"><h2>AIを仲間外れにして書くノート</h2><p class="intro">AIを一切使わずに、日常の色々やなんとなく感じたことを書いています。</p>{diary}</div>'
     else:
         left = f'<div class="note-col"><h2>Research &amp; teaching notes</h2><p class="intro">{s("ノートの説明")}</p>{research}</div>'
         right = f'<div class="note-col diary-col"><h2>Notes written without AI</h2>{diary}</div>'
