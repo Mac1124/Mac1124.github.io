@@ -197,7 +197,7 @@ def build(data, lang):
     research = "".join(f'<article><div class="fig"><img src="{base}assets/{img}.svg" alt=""></div><h3>{s(f"研究{i}の題")}</h3><p>{s(f"研究{i}の説明")}</p></article>'
                        for i, img in ((1, "landau"), (2, "transition"), (3, "qubits")))
     page("index", f'{conf.get("氏名", "")} | Masaru Hitomi' if ja else "Masaru Hitomi", f'''<section class="wrap profile"><img src="{base}assets/portrait.jpg" width="680" height="908" alt="{ui["photo"]}">
-<div><h2>Profile</h2><p class="intro">{s("紹介文")}</p>{career([r for r in data["Career"] if r["トップ表示"]])}<a class="more" href="profile.html">{ui["more"]}</a></div></section>
+<div><h2>Profile</h2><p class="intro">{s("紹介文")}</p>{"".join(f'<p class="current">{pick(r, "日本語", "English")}</p>' for r in [r for r in data["Career"] if r["トップ表示"]][:1])}<a class="more" href="profile.html">{ui["more"]}</a></div></section>
 <section class="wrap" id="research"><h2>Research</h2><div class="cards">{research}</div></section>
 <section class="wrap split"><div><h2>News</h2>{feature}</div><div>{"".join(map(news_row, rest))}<a class="more" href="news.html">{ui["all_news"]}</a></div></section>
 <section class="wrap"><h2>Selected publications</h2><ul class="pubs">{"".join(pub_row(p) for p in data["Publications"] if p["トップ表示"])}</ul><a class="more" href="publications.html">{ui["all_pubs"]}</a></section>''', hero)

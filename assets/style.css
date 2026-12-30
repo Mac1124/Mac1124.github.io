@@ -68,3 +68,5 @@ h2,.lead,.cards h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;fo
 .bib:hover{color:#7DB3FA}
 .pubs li{transition:background .3s}
 .pubs li:hover{background:rgba(125,179,250,.04)}
+
+.current{font-size:17px;color:var(--text,#E8EDF4);margin:18px 0 6px}
