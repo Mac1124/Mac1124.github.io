@@ -170,9 +170,9 @@ def build(data, lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css?v=20270101">
 {f'<script type="module" src="{base}assets/hero.js"></script>' if hero else ""}
-<script defer src="{base}assets/enhance.js"></script>
+<script defer src="{base}assets/enhance.js?v=20270101"></script>
 </head>
 <body>
 {hero.replace("@HEADER@", header) if hero else header}
@@ -252,7 +252,7 @@ def build(data, lang):
 <p class="empty" id="cal-empty" hidden>まだ書き込みはありません。</p></section>
 <section class="wrap sub"><h2>趣味の作品群</h2><div class="frames">{frames}</div></section>
 <script type="application/json" id="diary-data">{json.dumps(entries, ensure_ascii=False).replace("<", "\\u003c")}</script>
-<script defer src="{base}assets/gallery.js"></script>'''
+<script defer src="{base}assets/gallery.js?v=20270101"></script>'''
     else:
         g_main = f'''<div class="wrap page"><h1>Gallery</h1><p class="intro">A room for things unrelated to research and work.</p></div>
 <section class="wrap sub"><h2>趣味の作品群</h2><div class="frames">{frames}</div></section>'''
