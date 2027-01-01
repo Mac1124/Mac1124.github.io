@@ -98,7 +98,7 @@ h2,.lead,.cards h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;fo
 .entry{max-width:640px;margin:26px 0 8px;padding:24px;border:1px solid rgba(125,179,250,.2);border-radius:16px;background:rgba(255,255,255,.02)}
 .entry h3{font-family:"Shippori Mincho",serif;margin:.3em 0 .5em;font-size:21px}
 .entry p{line-height:2}
-.entry-photo{max-width:100%;border-radius:10px;margin-top:14px}
+.entry-photo{display:block;width:min(480px,100%);height:auto;border-radius:10px;margin-top:14px}
 .frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(22px,4vw,44px);margin:34px 0 20px}
 .frame{text-decoration:none;color:inherit;display:block}
 .frame .mat{aspect-ratio:4/5;padding:14px;background:linear-gradient(145deg,#6b5636,#3d2f1c 30%,#8a7148 50%,#43341f 72%,#5d4a2e);box-shadow:0 24px 44px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,230,180,.45),inset 0 -3px 5px rgba(0,0,0,.65),inset 2px 0 3px rgba(255,230,180,.25),inset -2px 0 3px rgba(0,0,0,.5);transition:transform .35s,box-shadow .35s}
