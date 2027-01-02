@@ -17,8 +17,12 @@ var animating=false,pending=null;
 
 function pad(n){return String(n).padStart(2,'0');}
 
-/* ---- 1ページ分の描画（textContent で正確に） ---- */
-function fillSheet(sheet,key){
+/* ---- 1ページ分の描画（textContent で正確に） ----
+   watchPhoto は下地（base）だけ true にする。計測用プローブや葉の
+   テンプレートの写真にも load で fitHeight を呼ぶリスナーを付けると、
+   fitHeight→measure→プローブ写真の load→fitHeight… と自己増殖し、
+   写真付きの日が前後に2つあると指数的に増えて固まる（2027-01-02 修正）。 */
+function fillSheet(sheet,key,watchPhoto){
   var d=data[key];
   sheet.innerHTML='';
   var meta=document.createElement('p');
@@ -42,10 +46,16 @@ function fillSheet(sheet,key){
     var fig=document.createElement('figure');
     fig.className='diary-photo';
     var img=document.createElement('img');
+    img.decoding='async';
     img.src=d.p;
     img.alt='';
     img.draggable=false;
-    img.addEventListener('load',function(){fitHeight(false);});
+    if(watchPhoto){
+      img.addEventListener('load',function(){
+        /* すでに別のページに差し替わった写真の load では測り直さない */
+        if(sheet.contains(img))fitHeight(false);
+      });
+    }
     fig.appendChild(img);
     sheet.appendChild(fig);
   }
@@ -53,7 +63,13 @@ function fillSheet(sheet,key){
 
 /* ---- 高さ: 現在のページと前後のページが収まる高さに揃える
         （めくり中に高さが跳ねない。遠い日へ跳ぶときはめくりと一緒に伸縮） ---- */
+/* 高さはページ幅だけで決まるので幅ごとにキャッシュし、めくるたびに
+   プローブ（写真の複製＋強制レイアウト）を作り直さない。
+   写真が未読込で高さが確定していない計測はキャッシュしない。 */
+var measureCache={};
 function measure(key){
+  var cacheKey=key+'@'+book.clientWidth;
+  if(measureCache[cacheKey])return measureCache[cacheKey];
   var probe=document.createElement('div');
   probe.className='diary-measure';
   var sheet=document.createElement('div');
@@ -61,9 +77,11 @@ function measure(key){
   probe.appendChild(sheet);
   book.appendChild(probe);
   fillSheet(sheet,key);
-  var h=sheet.scrollHeight;
+  var h=sheet.scrollHeight+4;   /* 枠線分+余白 */
+  var img=sheet.querySelector('img');
   book.removeChild(probe);
-  return h+4;   /* 枠線分+余白 */
+  if(!img||(img.complete&&img.naturalHeight>0))measureCache[cacheKey]=h;
+  return h;
 }
 function neighborKeys(key){
   var i=keys.indexOf(key),out=[key];
@@ -128,7 +146,7 @@ function syncUI(){
    継ぎ目なく円筒面に沿って巻く形になる。
    新しい日へは p:0→1、古い日へは p:1→0（同じ軌道の時間反転）。
    葉の表=古い日のページ、裏=白紙、下地=新しい日のページ（両方向共通）。 */
-var STRIPS=18,LAG=0.42,BEND=0.5;
+var LAG=0.42,BEND=0.5;
 
 function clamp01(x){return x<0?0:x>1?1:x;}
 function smoother(x){
@@ -155,7 +173,7 @@ function go(key){
   syncUI();
 
   if(reduced.matches){
-    fillSheet(base,key);
+    fillSheet(base,key,true);
     fitHeight(false);
     return;
   }
@@ -165,9 +183,12 @@ function go(key){
   animating=true;
   var olderKey=forward?from:key;
   var newerKey=forward?key:from;
-  fillSheet(base,newerKey);                 // 下地は新しい日のページ
+  fillSheet(base,newerKey,true);                 // 下地は新しい日のページ
 
   var W=book.clientWidth;
+  /* 狭い画面（スマホ）ではストリップを減らし、全面シート＋写真の
+     複製枚数と毎フレームの描画量を抑える */
+  var STRIPS=W<560?14:18;
   var w=W/STRIPS;
   var overlap=0.75;                          // 継ぎ目の隙間防止（px）
 
@@ -183,22 +204,35 @@ function go(key){
 
   /* 全面シートを複製し、ストリップの切り取り位置に合わせてずらす。
      表: left = -i·w ／ 裏: 180度回転した座標系なので left = i·w + (w+overlap) - W */
-  function makeLayer(tpl,left){
+  function makeLayer(tpl,left,i,isBack){
     var face=document.createElement('div');
     var sheet=tpl.cloneNode(true);
     sheet.style.width=W+'px';
     sheet.style.left=left+'px';
     face.appendChild(sheet);
-    var shade=document.createElement('div');
-    shade.className='diary-shade';
-    shade.style.width=W+'px';
-    shade.style.left=left+'px';
-    face.appendChild(shade);
-    var sheen=document.createElement('div');
-    sheen.className='diary-sheen';
-    sheen.style.width=W+'px';
-    sheen.style.left=left+'px';
-    face.appendChild(sheen);
+    /* 陰影は単色なので全面幅にせずストリップ幅だけにする
+       （全面幅だと表裏×2種×ストリップ数の全面レイヤーが毎フレーム
+       不透明度更新され、スマホで描画が詰まる）。角丸は端の
+       ストリップだけ、紙の角に合う側に付ける */
+    var radius='0';
+    if(!isBack){
+      if(i===0)radius='5px 0 0 5px';
+      else if(i===STRIPS-1)radius='0 15px 15px 0';
+    }else{
+      if(i===STRIPS-1)radius='15px 0 0 15px';
+      else if(i===0)radius='0 5px 5px 0';
+    }
+    function overlay(cls){
+      var el=document.createElement('div');
+      el.className=cls;
+      el.style.width=(w+overlap)+'px';
+      el.style.left='0';
+      el.style.borderRadius=radius;
+      face.appendChild(el);
+      return el;
+    }
+    var shade=overlay('diary-shade');
+    var sheen=overlay('diary-sheen');
     return {face:face,sheet:sheet,shade:shade,sheen:sheen};
   }
 
@@ -207,9 +241,9 @@ function go(key){
     var strip=document.createElement('div');
     strip.className='diary-strip';
     strip.style.width=(w+overlap)+'px';
-    var front=makeLayer(frontTpl,-i*w);
+    var front=makeLayer(frontTpl,-i*w,i,false);
     front.face.className='diary-sface front';
-    var back=makeLayer(backTpl,i*w+(w+overlap)-W);
+    var back=makeLayer(backTpl,i*w+(w+overlap)-W,i,true);
     back.face.className='diary-sface back';
     strip.appendChild(front.face);
     strip.appendChild(back.face);
@@ -278,20 +312,18 @@ function go(key){
 
   renderFlip(forward?0:1);                   // 初期姿勢を決めてから載せる
   book.appendChild(leaf);
+  cast.style.willChange='transform,opacity'; /* めくり中だけ（常時付けない） */
 
-  var start=null;
-  function frame(ts){
-    if(start===null)start=ts;
-    var t=clamp01((ts-start)/duration);
-    renderFlip(forward?t:1-t);
-    if(t<1){
-      requestAnimationFrame(frame);
-      return;
-    }
+  var finished=false,watchdog=null;
+  function finish(){
+    if(finished)return;
+    finished=true;
+    clearTimeout(watchdog);
     leaf.remove();
     cast.style.opacity='0';
     cast.style.transform='';
-    fillSheet(base,key);
+    cast.style.willChange='';
+    fillSheet(base,key,true);
     animating=false;
     fitHeight(true);
     if(pending&&pending!==current){
@@ -300,7 +332,22 @@ function go(key){
       pending=null;
     }
   }
+  var start=null;
+  function frame(ts){
+    if(finished)return;
+    if(start===null)start=ts;
+    var t=clamp01((ts-start)/duration);
+    renderFlip(forward?t:1-t);
+    if(t<1){
+      requestAnimationFrame(frame);
+      return;
+    }
+    finish();
+  }
   requestAnimationFrame(frame);
+  /* rAF が何らかの理由で止まっても葉と animating が残って
+     以後のタップを受け付けなくならないよう、保険で必ず締める */
+  watchdog=setTimeout(finish,duration+800);
 }
 
 document.getElementById('cal-prev').onclick=function(){cur.setMonth(cur.getMonth()-1);render();};
@@ -349,12 +396,15 @@ function preloadNeighbors(){
 }
 
 if(current){
-  fillSheet(base,current);
+  fillSheet(base,current,true);
   syncUI();
   fitHeight(false);
   preloadNeighbors();
   /* フォント読み込み後に高さを再計測 */
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitHeight(false);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){
+    measureCache={};
+    fitHeight(false);
+  });
 }else{
   book.hidden=true;
   pager.hidden=true;

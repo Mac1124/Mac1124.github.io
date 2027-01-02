@@ -162,7 +162,7 @@ body{overflow-x:clip}
   transform:translateX(-50%) rotate(-2deg);pointer-events:none;
   background:linear-gradient(90deg,rgba(226,204,154,.55),rgba(238,220,178,.72),rgba(226,204,154,.55));
   box-shadow:0 1px 3px rgba(90,64,32,.18)}
-/* めくれる紙面: 横18ストリップに分割し、各ストリップを
+/* めくれる紙面: 横ストリップ（スマホ14/広い画面18）に分割し、各ストリップを
    紙面の弧長に沿って配置・回転させて曲率を持たせる（JSが毎フレーム計算） */
 .diary-leaf{position:absolute;inset:0;z-index:3;transform-style:preserve-3d;pointer-events:none}
 /* will-change等は付けない（grouping扱いでpreserve-3dが潰れるのを避ける） */
@@ -172,36 +172,46 @@ body{overflow-x:clip}
 .diary-sface{position:absolute;inset:0;overflow:hidden;
   backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .diary-sface.back{transform:rotateY(180deg)}
-.diary-strip .diary-sheet{position:absolute;top:0;height:100%;overflow:hidden;box-shadow:none}
+.diary-strip .diary-sheet{position:absolute;top:0;height:100%;overflow:hidden;box-shadow:none;
+  /* めくり中は紙の粒子（feTurbulence）を外す。全面シートがストリップ数×表裏
+     複製されるため、ノイズのラスタライズがスマホで描画を詰まらせる。
+     動きの中では粒子が無くても見分けは付かない（下地の紙には残る） */
+  background:
+    linear-gradient(90deg,rgba(101,72,38,.30),rgba(101,72,38,.10) 18px,rgba(101,72,38,0) 36px),
+    linear-gradient(270deg,rgba(101,72,38,.15),rgba(101,72,38,0) 16px),
+    linear-gradient(0deg,rgba(101,72,38,.11),rgba(101,72,38,0) 22px),
+    repeating-linear-gradient(180deg,rgba(84,110,150,0) 0 33px,rgba(84,110,150,.26) 33px 34px),
+    linear-gradient(160deg,#FAF4E6,#F6EDD8 55%,#F0E4CB);
+  background-position:0 0,0 0,0 0,0 21px,0 0;
+  background-size:auto,auto,auto,auto,auto;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,no-repeat}
 /* 裏面は白紙（綴じ穴とマージン線は右側、表面の罫線がうっすら透ける） */
 .diary-strip .diary-sheet.back-sheet{border-radius:15px 5px 5px 15px;
   background:
     linear-gradient(270deg,rgba(101,72,38,.30),rgba(101,72,38,.10) 18px,rgba(101,72,38,0) 36px),
     linear-gradient(90deg,rgba(101,72,38,.15),rgba(101,72,38,0) 16px),
     linear-gradient(0deg,rgba(101,72,38,.11),rgba(101,72,38,0) 22px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E"),
     repeating-linear-gradient(180deg,rgba(84,110,150,0) 0 33px,rgba(84,110,150,.14) 33px 34px),
     linear-gradient(200deg,#F7EEDB,#F2E6CF 55%,#EBDEC4);
-  background-position:0 0,0 0,0 0,0 0,0 21px,0 0;
-  background-size:auto,auto,auto,160px 160px,auto,auto;
-  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat,no-repeat}
+  background-position:0 0,0 0,0 0,0 21px,0 0;
+  background-size:auto,auto,auto,auto,auto;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,no-repeat}
 .diary-strip .diary-sheet.back-sheet::before{left:auto;right:12px}
 .diary-strip .diary-sheet.back-sheet::after{left:auto;right:44px;
   background:linear-gradient(270deg,
     rgba(178,84,64,.40) 0 1px,rgba(178,84,64,0) 1px 3px,rgba(178,84,64,.20) 3px 4px)}
-/* 曲率に応じた陰影。ストリップごとに不透明度だけをJSで変える */
-.diary-shade,.diary-sheen{position:absolute;top:0;height:100%;opacity:0;pointer-events:none;
-  border-radius:5px 15px 15px 5px}
+/* 曲率に応じた陰影。ストリップ幅だけの単色で、不透明度だけをJSで変える
+   （角丸は端のストリップにJSが付ける） */
+.diary-shade,.diary-sheen{position:absolute;top:0;height:100%;opacity:0;pointer-events:none}
 .diary-shade{background:#2A1E10}
 .diary-sheen{background:#FFF3D6}
-.diary-sface.back .diary-shade,.diary-sface.back .diary-sheen{border-radius:15px 5px 5px 15px}
 /* 下のページに落ちる影: 柔らかい帯を transform で移動・伸縮させる */
 .diary-cast{position:absolute;left:0;top:0;width:58%;height:100%;z-index:2;opacity:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.16) 20%,
     rgba(0,0,0,.52) 50%,rgba(0,0,0,.16) 80%,rgba(0,0,0,0) 100%);
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 7%,#000 93%,rgba(0,0,0,0));
   mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 7%,#000 93%,rgba(0,0,0,0));
-  transform-origin:50% 50%;will-change:transform,opacity}
+  transform-origin:50% 50%}
 .diary-measure{position:absolute;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
 .diary-measure .diary-sheet{height:auto}
 /* 前後ボタン */
