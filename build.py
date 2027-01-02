@@ -148,7 +148,7 @@ def build(data, lang):
                   f'<nav aria-label="{ui["menu"]}">{items}<a class="dim" href="{other or "./"}" hreflang="{"en" if ja else "ja"}">{ui["other"]}</a></nav></header>')
         ext = "".join(f'<a href="{e(safe(r["URL"]))}">{e(r["名前"])}</a>' for r in data["Links"] if safe(r["URL"]))
         path = ("" if ja else "en/") + ("" if name == "index" else name + ".html")
-        site = "https://mac1124.github.io/"
+        site = "https://masaruhitomi.com/"
         jp, en = site + path.removeprefix("en/"), site + "en/" + path.removeprefix("en/")
         doc = f'''<!doctype html>
 <html lang="{lang}">

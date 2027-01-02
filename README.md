@@ -1,6 +1,6 @@
 # Masaru Hitomi — website
 
-https://mac1124.github.io
+https://masaruhitomi.com
 
 内容はGoogleスプレッドシートで管理し、1日1回自動で反映されます。
 
