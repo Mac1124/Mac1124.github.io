@@ -411,3 +411,48 @@ if(current){
   render();
 }
 })();
+
+/* Gallery本棚: 書影タップで詳細（タイトル・著者・登録日・一言）を切り替える。
+   本棚セクションがないページでは何もしない。 */
+(function(){
+"use strict";
+var section=document.querySelector('.bookshelf');
+if(!section)return;
+var books=Array.prototype.slice.call(section.querySelectorAll('.book'));
+var detail=document.getElementById('book-detail');
+if(!books.length||!detail)return;
+var title=document.getElementById('bs-d-title'),
+author=document.getElementById('bs-d-author'),
+meta=document.getElementById('bs-d-meta'),
+date=document.getElementById('bs-d-date'),
+memo=document.getElementById('bs-d-memo');
+
+/* 書影が読み込めなかったらCSS表紙に戻す */
+books.forEach(function(book){
+  var img=book.querySelector('.cover-photo');
+  if(!img)return;
+  img.addEventListener('error',function(){
+    var cover=book.querySelector('.cover');
+    if(cover)cover.classList.remove('has-photo');
+    img.remove();
+  });
+});
+
+function select(book){
+  books.forEach(function(b){
+    b.setAttribute('aria-pressed',b===book?'true':'false');
+  });
+  title.textContent=book.dataset.title||'';
+  author.textContent=book.dataset.author||'';
+  date.textContent=book.dataset.date||'';
+  meta.hidden=!book.dataset.date;
+  memo.textContent=book.dataset.memo||'';
+  memo.hidden=!book.dataset.memo;
+  detail.classList.remove('swap');
+  void detail.offsetWidth; /* アニメーションを再始動 */
+  detail.classList.add('swap');
+}
+books.forEach(function(book){
+  book.addEventListener('click',function(){select(book);});
+});
+})();

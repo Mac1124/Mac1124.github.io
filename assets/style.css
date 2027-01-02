@@ -246,3 +246,110 @@ a.frame:hover .mat{transform:translateY(-5px);box-shadow:0 34px 54px rgba(0,0,0,
 .frame .plate{margin-top:14px;text-align:center}
 .frame .plate .t{font-family:"Shippori Mincho",serif;font-size:16px;margin:0}
 .frame .plate .y{color:#7C8798;font-size:12px;letter-spacing:.12em;margin:3px 0 0}
+
+/* Gallery本棚: 面置きの棚（2027-01-02、試作 bookshelf-prototype.html を移植）
+   データは Bookshelf タブ（タイトル・著者・登録日・一言・書影）。
+   書影がない本はCSS表紙（.cover-art）にフォールバックする。 */
+.bookshelf .section-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.bookshelf .section-head h2{letter-spacing:.3em;margin:0}
+.bookshelf .section-head .en{font-size:11px;letter-spacing:.32em;color:#7DB3FA;text-transform:uppercase}
+.bookshelf .section-lead{color:#A3AFC0;font-size:14px;margin:0 0 34px;max-width:640px}
+.bookshelf .scroll-hint{display:none;color:#7C8798;font-size:12px;letter-spacing:.14em;margin:0 0 10px}
+.bookshelf .shelf-unit{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 42%);
+  border:1px solid rgba(232,230,223,.12);border-radius:14px;padding:34px 30px 8px;
+  box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.bookshelf .shelf{margin-bottom:30px}
+.bookshelf .shelf:last-child{margin-bottom:18px}
+.bookshelf .shelf-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+  scrollbar-color:rgba(125,179,250,.35) transparent;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;padding-top:14px;margin-top:-14px}
+.bookshelf .shelf-scroll::-webkit-scrollbar{height:5px}
+.bookshelf .shelf-scroll::-webkit-scrollbar-thumb{background:rgba(125,179,250,.3);border-radius:3px}
+.bookshelf .shelf-row{display:flex;align-items:flex-end;justify-content:center;justify-content:safe center;
+  gap:clamp(14px,3.4vw,38px);min-width:min-content;padding:0 10px}
+/* 木の棚板 */
+.bookshelf .board{position:relative;height:20px;margin-top:-1px}
+.bookshelf .board::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-radius:2px 2px 0 0;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 90px),
+    repeating-linear-gradient(93deg,rgba(255,220,170,.10) 0 14px,rgba(0,0,0,.08) 14px 30px,transparent 30px 64px),
+    linear-gradient(180deg,#8a6844,#6f5133);
+  box-shadow:inset 0 1px 0 rgba(255,230,190,.45)}
+.bookshelf .board::after{content:"";position:absolute;left:0;right:0;top:7px;height:13px;border-radius:0 0 3px 3px;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 90px),
+    repeating-linear-gradient(88deg,rgba(255,214,160,.07) 0 22px,rgba(0,0,0,.12) 22px 44px,transparent 44px 80px),
+    linear-gradient(180deg,#5d422a,#3c2a1a 70%,#2c1f13);
+  box-shadow:0 18px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,225,180,.18)}
+/* 本（面置き） */
+.bookshelf .book{appearance:none;border:0;background:none;padding:0;min-height:0;cursor:pointer;
+  font:inherit;color:inherit;text-align:left;scroll-snap-align:center;flex:0 0 auto;
+  transform:rotate(var(--tilt,0deg));transform-origin:50% 100%;
+  transition:transform .35s cubic-bezier(.2,.8,.25,1);-webkit-tap-highlight-color:transparent}
+.bookshelf .book:hover,.bookshelf .book:focus-visible{transform:rotate(0deg) translateY(-9px);border:0}
+.bookshelf .book:focus-visible{outline:2px solid #7DB3FA;outline-offset:6px;border-radius:4px}
+.bookshelf .book[aria-pressed="true"]{transform:rotate(0deg) translateY(-6px)}
+.bookshelf .cover{position:relative;display:block;width:var(--w,128px);height:var(--h,190px);
+  border-radius:3px 7px 7px 3px;overflow:hidden;
+  box-shadow:inset 4px 0 8px rgba(0,0,0,.35),inset -1px 0 2px rgba(255,255,255,.18),0 14px 22px rgba(0,0,0,.55);
+  transition:box-shadow .35s ease}
+.bookshelf .book:hover .cover,.bookshelf .book[aria-pressed="true"] .cover{
+  box-shadow:inset 4px 0 8px rgba(0,0,0,.35),inset -1px 0 2px rgba(255,255,255,.18),
+    0 24px 34px rgba(0,0,0,.65),0 0 0 1px rgba(125,179,250,.55)}
+.bookshelf .book .shadow{display:block;height:9px;margin:3px 4px 0;border-radius:50%;
+  background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.62),transparent 72%);filter:blur(2px)}
+.bookshelf .cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bookshelf .cover.has-photo .cover-art{visibility:hidden}
+/* 書影がない本のCSS表紙 */
+.bookshelf .cover-art{position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:13px 12px 11px 17px;background:var(--cover-bg,#334);color:var(--cover-fg,#eee)}
+.bookshelf .cover-art::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,.16),transparent 34%,rgba(0,0,0,.14) 88%)}
+.bookshelf .cover-art::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+  background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.10) 62%,rgba(0,0,0,.28))}
+.bookshelf .cover-title{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:600;position:relative;z-index:1;line-height:1.45;letter-spacing:.06em}
+.bookshelf .cover-author{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:11px;letter-spacing:.14em;position:relative;z-index:1;opacity:.92}
+.bookshelf .v-vertical .cover-main{flex:1;display:flex;flex-direction:row-reverse;
+  justify-content:space-between;padding-top:10px;min-height:0}
+.bookshelf .v-vertical .cover-title{writing-mode:vertical-rl;font-size:19px;letter-spacing:.22em;max-height:100%}
+.bookshelf .v-vertical .cover-author{writing-mode:vertical-rl;align-self:flex-end}
+.bookshelf .v-horizontal .cover-main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.bookshelf .v-horizontal .cover-title{font-size:18px}
+.bookshelf .v-horizontal .cover-author{margin-top:10px;padding-top:10px;border-top:1px solid currentColor}
+.bookshelf .v-band .cover-main{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.bookshelf .v-band .cover-title{font-size:17px}
+.bookshelf .v-band .cover-author{margin-top:8px}
+.bookshelf .v-band .cover-band{position:absolute;left:7px;right:0;top:34%;height:34%;
+  background:rgba(255,255,255,.14)}
+/* 詳細パネル（タイトル・著者・登録日・一言） */
+.bookshelf .detail{margin-top:26px;border:1px solid rgba(232,230,223,.12);border-radius:12px;
+  background:linear-gradient(180deg,#171b22,#12151b);padding:24px 28px 22px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 36px;
+  box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.bookshelf .detail .d-kicker{font-size:10px;letter-spacing:.32em;color:#7DB3FA;text-transform:uppercase;margin:0}
+.bookshelf .detail h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:500;font-size:24px;letter-spacing:.1em;margin:4px 0 2px;line-height:1.4}
+.bookshelf .detail .d-author{color:#A3AFC0;font-size:14px;margin:0}
+.bookshelf .detail .d-memo{grid-column:1/-1;color:#cfd3da;font-size:15px;margin:12px 0 0;
+  border-top:1px solid rgba(232,230,223,.12);padding-top:14px;max-width:720px;white-space:pre-line}
+.bookshelf .detail .d-memo[hidden],.bookshelf .detail .d-meta[hidden]{display:none}
+.bookshelf .detail .d-meta{text-align:right;font-size:13px;color:#A3AFC0;white-space:nowrap;padding-top:22px}
+.bookshelf .detail .d-meta .d-date{display:block;
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:16px;color:#EEF2F7;letter-spacing:.08em}
+.bookshelf .detail.swap .d-anim{animation:bsFadeUp .38s ease both}
+@keyframes bsFadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:640px){
+  .bookshelf .shelf-unit{padding:26px 14px 4px;border-radius:12px}
+  .bookshelf .shelf-row{gap:18px;padding:0 4px}
+  .bookshelf .scroll-hint{display:block}
+  .bookshelf .detail{grid-template-columns:1fr;padding:20px 20px 18px}
+  .bookshelf .detail .d-meta{text-align:left;padding-top:0}
+  .bookshelf .cover{width:calc(var(--w,128px)*.88);height:calc(var(--h,190px)*.88)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bookshelf .book,.bookshelf .cover{transition:none}
+  .bookshelf .detail.swap .d-anim{animation:none}
+}
