@@ -95,10 +95,136 @@ h2,.lead,.cards h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;fo
 .cal .day.has:hover{background:rgba(125,179,250,.16)}
 .cal .day .dot{width:5px;height:5px;border-radius:50%;background:#7DB3FA}
 .cal .day.sel{outline:2px solid #7DB3FA}
-.entry{max-width:640px;margin:26px 0 8px;padding:24px;border:1px solid rgba(125,179,250,.2);border-radius:16px;background:rgba(255,255,255,.02)}
-.entry h3{font-family:"Shippori Mincho",serif;margin:.3em 0 .5em;font-size:21px}
-.entry p{line-height:2}
-.entry-photo{display:block;width:min(480px,100%);height:auto;border-radius:10px;margin-top:14px}
+/* Gallery日記: ノートのページめくり
+   暗い背景の上に、温かみのある紙が一枚置かれた見た目。
+   罫線の間隔は本文の行高（34px）と揃え、見出し・日付も同じ格子に乗せる。
+   padding-top:26px から meta/h3/body が各34px刻みで進み、
+   罫線は各行ボックスの下端付近（54, 88, 122, …px）に来るよう
+   背景の開始位置を 21px ずらしてある。 */
+body{overflow-x:clip}
+.diary-hint{margin-top:8px;color:#7C8798;font-size:14px}
+.diary-book{position:relative;max-width:640px;margin-top:34px;isolation:isolate;
+  perspective:2400px;perspective-origin:50% 45%}
+.diary-book[hidden],.diary-pager[hidden]{display:none}
+.diary-book.height-anim{transition:height .8s ease}
+/* 下に重なった紙の厚み（右と下に少しずつ覗く） */
+.diary-book::before,.diary-book::after{content:"";position:absolute;inset:0;z-index:-1;
+  border:1px solid rgba(122,92,56,.30);border-radius:5px 15px 15px 5px;pointer-events:none}
+.diary-book::before{transform:translate(8px,10px);background:#E0CFAE}
+.diary-book::after{transform:translate(4px,5px);background:#ECDFC6}
+.diary-sheet{position:relative;height:100%;padding:26px 34px 36px 58px;overflow:hidden;
+  border:1px solid rgba(122,92,56,.38);border-radius:5px 15px 15px 5px;
+  color:#2E2A24;
+  background:
+    /* 綴じ側の曲面の陰 */
+    linear-gradient(90deg,rgba(101,72,38,.30),rgba(101,72,38,.10) 18px,rgba(101,72,38,0) 36px),
+    /* 小口側・下端の陰 */
+    linear-gradient(270deg,rgba(101,72,38,.15),rgba(101,72,38,0) 16px),
+    linear-gradient(0deg,rgba(101,72,38,.11),rgba(101,72,38,0) 22px),
+    /* 紙の粒子（外部依存なしのインラインSVGノイズ） */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E"),
+    /* 横罫: 本文の行高34pxと同間隔。文字の邪魔をしない濃さに抑える */
+    repeating-linear-gradient(180deg,rgba(84,110,150,0) 0 33px,rgba(84,110,150,.26) 33px 34px),
+    /* 紙色: アイボリーの温かみを残して少し明るく */
+    linear-gradient(160deg,#FAF4E6,#F6EDD8 55%,#F0E4CB);
+  background-position:0 0,0 0,0 0,0 0,0 21px,0 0;
+  background-size:auto,auto,auto,160px 160px,auto,auto;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat,no-repeat;
+  box-shadow:0 24px 48px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35)}
+/* 綴じ穴: 左端に等間隔。穴の中は背景の暗さが見える */
+.diary-sheet::before{content:"";position:absolute;top:18px;bottom:18px;left:12px;width:18px;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,
+    #0E1014 0 4.5px,rgba(70,50,28,.55) 5px,rgba(255,252,240,.65) 6px,rgba(255,252,240,0) 7px);
+  background-size:18px 58px;background-repeat:repeat-y;background-position:center top;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+/* 赤いマージン線（二重線、ダークテーマに合わせ落とした色味） */
+.diary-sheet::after{content:"";position:absolute;top:0;bottom:0;left:44px;width:4px;
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(178,84,64,.48) 0 1px,rgba(178,84,64,0) 1px 3px,rgba(178,84,64,.26) 3px 4px)}
+.diary-sheet .meta{color:#8F583C;font-size:13px;font-weight:500;letter-spacing:.22em;
+  line-height:34px;font-family:Jost,sans-serif}
+.diary-sheet h3{font-family:"Klee One","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:600;font-size:23px;line-height:34px;letter-spacing:.04em;margin:0;color:#26211A}
+/* 本文は一段太く（Shippori Mincho 500） */
+.diary-sheet p.body{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-weight:500;font-size:17px;line-height:34px;letter-spacing:.015em;color:#2E2A24;text-indent:1em}
+/* 段落の区切りは空行ではなく字下げ（罫線の格子を崩さない） */
+.diary-sheet p.body + p.body{margin-top:0}
+/* 写真: マスキングテープで貼ったプリント写真 */
+.diary-photo{position:relative;width:min(320px,100%);margin:22px auto 6px;
+  transform:rotate(-1.2deg);background:#FFFDF6;padding:10px 10px 30px;
+  box-shadow:0 10px 24px rgba(90,64,32,.28),0 2px 6px rgba(90,64,32,.20)}
+.diary-photo img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#EFE7D4}
+.diary-photo::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:22px;z-index:1;
+  transform:translateX(-50%) rotate(-2deg);pointer-events:none;
+  background:linear-gradient(90deg,rgba(226,204,154,.55),rgba(238,220,178,.72),rgba(226,204,154,.55));
+  box-shadow:0 1px 3px rgba(90,64,32,.18)}
+/* めくれる紙面: 横18ストリップに分割し、各ストリップを
+   紙面の弧長に沿って配置・回転させて曲率を持たせる（JSが毎フレーム計算） */
+.diary-leaf{position:absolute;inset:0;z-index:3;transform-style:preserve-3d;pointer-events:none}
+/* will-change等は付けない（grouping扱いでpreserve-3dが潰れるのを避ける） */
+.diary-strip{position:absolute;left:0;top:0;height:100%;transform-origin:0 50%;
+  transform-style:preserve-3d}
+/* 各ストリップ内の表/裏。全面シートをずらして置き、ここで切り取る */
+.diary-sface{position:absolute;inset:0;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.diary-sface.back{transform:rotateY(180deg)}
+.diary-strip .diary-sheet{position:absolute;top:0;height:100%;overflow:hidden;box-shadow:none}
+/* 裏面は白紙（綴じ穴とマージン線は右側、表面の罫線がうっすら透ける） */
+.diary-strip .diary-sheet.back-sheet{border-radius:15px 5px 5px 15px;
+  background:
+    linear-gradient(270deg,rgba(101,72,38,.30),rgba(101,72,38,.10) 18px,rgba(101,72,38,0) 36px),
+    linear-gradient(90deg,rgba(101,72,38,.15),rgba(101,72,38,0) 16px),
+    linear-gradient(0deg,rgba(101,72,38,.11),rgba(101,72,38,0) 22px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg,rgba(84,110,150,0) 0 33px,rgba(84,110,150,.14) 33px 34px),
+    linear-gradient(200deg,#F7EEDB,#F2E6CF 55%,#EBDEC4);
+  background-position:0 0,0 0,0 0,0 0,0 21px,0 0;
+  background-size:auto,auto,auto,160px 160px,auto,auto;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat,no-repeat}
+.diary-strip .diary-sheet.back-sheet::before{left:auto;right:12px}
+.diary-strip .diary-sheet.back-sheet::after{left:auto;right:44px;
+  background:linear-gradient(270deg,
+    rgba(178,84,64,.40) 0 1px,rgba(178,84,64,0) 1px 3px,rgba(178,84,64,.20) 3px 4px)}
+/* 曲率に応じた陰影。ストリップごとに不透明度だけをJSで変える */
+.diary-shade,.diary-sheen{position:absolute;top:0;height:100%;opacity:0;pointer-events:none;
+  border-radius:5px 15px 15px 5px}
+.diary-shade{background:#2A1E10}
+.diary-sheen{background:#FFF3D6}
+.diary-sface.back .diary-shade,.diary-sface.back .diary-sheen{border-radius:15px 5px 5px 15px}
+/* 下のページに落ちる影: 柔らかい帯を transform で移動・伸縮させる */
+.diary-cast{position:absolute;left:0;top:0;width:58%;height:100%;z-index:2;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.16) 20%,
+    rgba(0,0,0,.52) 50%,rgba(0,0,0,.16) 80%,rgba(0,0,0,0) 100%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 7%,#000 93%,rgba(0,0,0,0));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 7%,#000 93%,rgba(0,0,0,0));
+  transform-origin:50% 50%;will-change:transform,opacity}
+.diary-measure{position:absolute;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+.diary-measure .diary-sheet{height:auto}
+/* 前後ボタン */
+.diary-pager{display:flex;align-items:center;gap:16px;max-width:640px;margin-top:28px}
+.diary-pager button{min-height:44px;padding:0 18px;background:rgba(14,16,20,.7);
+  border:1px solid #5C6878;border-radius:999px;color:#EEF2F7;font:inherit;font-size:15px;cursor:pointer}
+.diary-pager button:hover:not(:disabled){border-color:#7DB3FA;color:#7DB3FA}
+.diary-pager button:disabled{opacity:.35;cursor:default}
+.diary-pager .pos{color:#7C8798;font-size:14px;font-family:Jost,sans-serif;letter-spacing:.1em}
+@media(max-width:719px){
+  .diary-sheet{padding:26px 20px 32px 50px}
+  .diary-sheet::before{left:8px}
+  .diary-sheet::after{left:38px}
+  .diary-sheet h3{font-size:21px}
+  .diary-strip .diary-sheet.back-sheet::before{left:auto;right:8px}
+  .diary-strip .diary-sheet.back-sheet::after{left:auto;right:38px}
+  .diary-book{perspective:1700px}
+  .diary-photo{width:min(280px,100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .diary-leaf,.diary-strip,.diary-cast,.diary-shade,.diary-sheen{transition:none !important;animation:none !important}
+  .diary-book.height-anim{transition:none}
+}
 .frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(22px,4vw,44px);margin:34px 0 20px}
 .frame{text-decoration:none;color:inherit;display:block}
 .frame .mat{aspect-ratio:4/5;padding:14px;background:linear-gradient(145deg,#6b5636,#3d2f1c 30%,#8a7148 50%,#43341f 72%,#5d4a2e);box-shadow:0 24px 44px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,230,180,.45),inset 0 -3px 5px rgba(0,0,0,.65),inset 2px 0 3px rgba(255,230,180,.25),inset -2px 0 3px rgba(0,0,0,.5);transition:transform .35s,box-shadow .35s}

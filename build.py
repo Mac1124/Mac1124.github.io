@@ -170,7 +170,7 @@ def build(data, lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="{base}assets/style.css?v=20270101b">
+<link rel="stylesheet" href="{base}assets/style.css?v=20270102a">
 {f'<script type="module" src="{base}assets/hero.js"></script>' if hero else ""}
 <script defer src="{base}assets/enhance.js?v=20270101b"></script>
 </head>
@@ -246,13 +246,22 @@ def build(data, lang):
         g_main = f'''<div class="wrap page"><h1>Gallery</h1><p class="intro">研究や仕事とは関係のないものを置いておく部屋です。</p></div>
 <section class="wrap sub first"><h2>AIを仲間外れにして書く日記</h2>
 <p class="intro">AIを一切使わずに、日常の色々やなんとなく感じたことを書いています。</p>
+<p class="diary-hint">書き込みのある日をタップすると、ノートのページがめくれます。ページを左右にスワイプ／←→キーでもめくれます。</p>
 <div class="cal-head"><button type="button" id="cal-prev" aria-label="前の月">‹</button><span id="cal-label"></span><button type="button" id="cal-next" aria-label="次の月">›</button></div>
 <div class="cal" id="cal"></div>
-<div class="entry" id="cal-entry" hidden></div>
+<div class="diary-book" id="diary-book">
+<div class="diary-sheet" id="diary-base" aria-live="polite"></div>
+<div class="diary-cast" id="diary-cast" aria-hidden="true"></div>
+</div>
+<div class="diary-pager" id="diary-pager">
+<button type="button" id="diary-prev">‹ 前の日</button>
+<span class="pos" id="diary-pos"></span>
+<button type="button" id="diary-next">次の日 ›</button>
+</div>
 <p class="empty" id="cal-empty" hidden>まだ書き込みはありません。</p></section>
 <section class="wrap sub"><h2>趣味の作品群</h2><div class="frames">{frames}</div></section>
 <script type="application/json" id="diary-data">{json.dumps(entries, ensure_ascii=False).replace("<", "\\u003c")}</script>
-<script defer src="{base}assets/gallery.js?v=20270101b"></script>'''
+<script defer src="{base}assets/gallery.js?v=20270102a"></script>'''
     else:
         g_main = f'''<div class="wrap page"><h1>Gallery</h1><p class="intro">A room for things unrelated to research and work.</p></div>
 <section class="wrap sub"><h2>趣味の作品群</h2><div class="frames">{frames}</div></section>'''
